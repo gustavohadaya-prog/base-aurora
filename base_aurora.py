@@ -29,6 +29,14 @@ registros = [
 ]
 
 
+mapa = {
+    "Sala": ["Corredor"],
+    "Corredor": ["Sala", "Manutenção", "Laboratório"],
+    "Manutenção": ["Corredor"],
+    "Laboratório": ["Corredor"]
+}
+
+
 ################### Funções ##########################
 
 def mostrar_menu():
@@ -246,7 +254,10 @@ while menu != 4:
                 print("Registro inválido.")
 
         elif menu == 2:
-            print("Área futura no mapa")
+            
+            for local in mapa:
+                print(local, "->", mapa[local])
+                              
 
         elif menu == 3:
             local_atual = "Laboratório"
