@@ -6,6 +6,7 @@ gaveta_vazia = False
 tem_cartao = False
 terminal_desbloqueado = False
 mensagem_oculta_mostrada = False
+todos_lidos = True
 
 ############## Listas ##########################
 
@@ -229,9 +230,18 @@ while menu != 4:
                 print(registros[escolha - 1]["conteudo"])
                 registros[escolha - 1]["lido"] = True
 
-                if registros[0]["lido"] and registros[1]["lido"] and registros[2]["lido"] and mensagem_oculta_mostrada == False:
-                    print("Uma mensagem oculta aparece no terminal.")
-                    mensagem_oculta_mostrada = True
+                if mensagem_oculta_mostrada == False:
+                    todos_lidos = True
+
+                    for registro in registros:
+                        if registro["lido"] == False:
+                            todos_lidos = False
+
+                    if todos_lidos == True:
+                        print("Uma mensagem oculta aparece no terminal.")
+                        mensagem_oculta_mostrada = True
+                    
+
             else:
                 print("Registro inválido.")
 
